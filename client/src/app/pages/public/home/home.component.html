@@ -1,0 +1,186 @@
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
+        Master the Future of Technology
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-primary-100 max-w-3xl mx-auto">
+        Industry-leading IT training programs in Data Science, Web Development, AI/ML, Cybersecurity, and Cloud Computing
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button (click)="viewAllCourses()" class="btn bg-white text-primary-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
+          Explore Courses
+        </button>
+        <button (click)="navigateToRegister()" class="btn border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-3 text-lg font-semibold">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Us?</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        We provide comprehensive training programs designed to launch your career in technology
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-industry text-primary-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Industry Experts</h3>
+        <p class="text-gray-600">Learn from experienced professionals with real-world industry knowledge</p>
+      </div>
+      
+      <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-certificate text-primary-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Certified Programs</h3>
+        <p class="text-gray-600">Get industry-recognized certificates upon successful completion</p>
+      </div>
+      
+      <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-laptop-code text-primary-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-semibold mb-2">Hands-on Learning</h3>
+        <p class="text-gray-600">Practical projects and real-world scenarios to build your skills</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Domains Section -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Explore Our Domains</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Choose from our comprehensive range of technology domains
+      </p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let domain of domains" class="card hover:shadow-lg transition-shadow cursor-pointer">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+            <i class="fas fa-microchip text-primary-600"></i>
+          </div>
+          <h3 class="text-lg font-semibold">{{ domain }}</h3>
+        </div>
+        <p class="text-gray-600 mb-4">Comprehensive training in {{ domain }} with expert instructors</p>
+        <a routerLink="/courses" [queryParams]="{domain: domain}" class="text-primary-600 hover:text-primary-700 font-medium">
+          Explore Courses →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Courses Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Courses</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Discover our most popular and highly-rated training programs
+      </p>
+    </div>
+    
+    <div *ngIf="isLoading" class="text-center py-12">
+      <div class="loading-spinner mx-auto mb-4"></div>
+      <p class="text-gray-600">Loading featured courses...</p>
+    </div>
+    
+    <div *ngIf="!isLoading && featuredCourses.length > 0" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let course of featuredCourses" class="card hover:shadow-lg transition-all hover:scale-105">
+        <div class="mb-4">
+          <div class="w-full h-48 bg-gradient-to-br from-primary-100 to-primary-200 rounded-lg flex items-center justify-center">
+            <i class="fas fa-book text-primary-600 text-4xl"></i>
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <span class="badge-primary mb-2">{{ course.domain }}</span>
+          <h3 class="text-xl font-semibold mb-2">{{ course.title }}</h3>
+          <p class="text-gray-600 text-sm mb-3 line-clamp-2">{{ course.description }}</p>
+        </div>
+        
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-clock mr-1"></i>
+            {{ course.duration.value }} {{ course.duration.unit }}
+          </div>
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-users mr-1"></i>
+            {{ course.currentEnrollments }}/{{ course.maxStudents }}
+          </div>
+        </div>
+        
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-bold text-primary-600">${{ course.price }}</span>
+          <button (click)="viewCourseDetails(course._id)" class="btn-primary">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="!isLoading && featuredCourses.length === 0" class="text-center py-12">
+      <p class="text-gray-600">No featured courses available at the moment.</p>
+    </div>
+    
+    <div class="text-center mt-12">
+      <button (click)="viewAllCourses()" class="btn-primary">
+        View All Courses
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Certificate Verification Section -->
+<section class="py-16 bg-gradient-to-br from-secondary-800 to-secondary-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Certificate Verification</h2>
+      <p class="text-lg mb-8 text-secondary-200">
+        Verify the authenticity of certificates issued by our institute
+      </p>
+      <button (click)="navigateToCertificateVerification()" class="btn bg-white text-secondary-800 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">
+        Verify Certificate
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl font-bold text-primary-600 mb-2">5000+</div>
+        <p class="text-gray-600">Students Trained</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600 mb-2">50+</div>
+        <p class="text-gray-600">Expert Instructors</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600 mb-2">100+</div>
+        <p class="text-gray-600">Training Programs</p>
+      </div>
+      <div>
+        <div class="text-4xl font-bold text-primary-600 mb-2">95%</div>
+        <p class="text-gray-600">Placement Rate</p>
+      </div>
+    </div>
+  </div>
+</section>

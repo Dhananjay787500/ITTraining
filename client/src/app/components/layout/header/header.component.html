@@ -1,0 +1,98 @@
+<header class="navbar bg-white shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a routerLink="/" class="flex items-center">
+          <div class="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center mr-3">
+            <i class="fas fa-graduation-cap text-white text-lg"></i>
+          </div>
+          <span class="text-xl font-bold text-gray-900">IT Training Institute</span>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8">
+        <a routerLink="/" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+        <a routerLink="/courses" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Courses</a>
+        <a routerLink="/about" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">About</a>
+        <a routerLink="/contact" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+        <a routerLink="/verify-certificate" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Verify Certificate</a>
+      </nav>
+
+      <!-- User Actions -->
+      <div class="hidden md:flex items-center space-x-4">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors">Login</a>
+          <a routerLink="/register" class="btn-primary">Register</a>
+        </ng-container>
+        
+        <ng-container *ngIf="isLoggedIn">
+          <div class="relative">
+            <button (click)="toggleMenu()" class="flex items-center space-x-2 text-gray-700 hover:text-primary-600">
+              <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                <i class="fas fa-user text-gray-600 text-sm"></i>
+              </div>
+              <span class="text-sm font-medium">{{ currentUser?.name }}</span>
+              <i class="fas fa-chevron-down text-xs"></i>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div *ngIf="isMenuOpen" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
+              <button (click)="navigateToDashboard()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-dashboard mr-2"></i> Dashboard
+              </button>
+              <a routerLink="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-user mr-2"></i> Profile
+              </a>
+              <a routerLink="/student/courses" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" *ngIf="isStudent()">
+                <i class="fas fa-book mr-2"></i> My Courses
+              </a>
+              <a routerLink="/student/certificates" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" *ngIf="isStudent()">
+                <i class="fas fa-certificate mr-2"></i> Certificates
+              </a>
+              <a routerLink="/admin/dashboard" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" *ngIf="isAdmin()">
+                <i class="fas fa-cog mr-2"></i> Admin Panel
+              </a>
+              <hr class="my-1">
+              <button (click)="logout()" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button (click)="toggleMenu()" class="text-gray-700 hover:text-primary-600 p-2">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div *ngIf="isMenuOpen" class="md:hidden border-t border-gray-200 py-4">
+      <div class="space-y-2">
+        <a routerLink="/" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">Home</a>
+        <a routerLink="/courses" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">Courses</a>
+        <a routerLink="/about" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">About</a>
+        <a routerLink="/contact" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">Contact</a>
+        <a routerLink="/verify-certificate" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">Verify Certificate</a>
+        
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" (click)="closeMenu()" class="block px-3 py-2 text-gray-700 hover:text-primary-600">Login</a>
+          <a routerLink="/register" (click)="closeMenu()" class="block px-3 py-2 text-primary-600 font-medium">Register</a>
+        </ng-container>
+        
+        <ng-container *ngIf="isLoggedIn">
+          <div class="border-t border-gray-200 pt-2 mt-2">
+            <div class="px-3 py-2 text-sm font-medium text-gray-900">{{ currentUser?.name }}</div>
+            <button (click)="navigateToDashboard()" class="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary-600">Dashboard</button>
+            <button (click)="logout()" class="block w-full text-left px-3 py-2 text-red-600 hover:text-red-700">Logout</button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</header>

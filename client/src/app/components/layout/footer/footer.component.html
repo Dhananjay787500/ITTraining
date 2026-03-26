@@ -1,0 +1,102 @@
+<footer class="bg-gray-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Company Info -->
+      <div class="col-span-1 md:col-span-1">
+        <div class="flex items-center mb-4">
+          <div class="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center mr-3">
+            <i class="fas fa-graduation-cap text-white text-lg"></i>
+          </div>
+          <span class="text-xl font-bold">IT Training Institute</span>
+        </div>
+        <p class="text-gray-300 mb-4">
+          Empowering students with industry-leading IT training programs and real-world skills for a successful career in technology.
+        </p>
+        <div class="flex space-x-4">
+          <a *ngFor="let social of socialLinks" 
+             [href]="social.url" 
+             class="text-gray-400 hover:text-white transition-colors"
+             target="_blank"
+             rel="noopener noreferrer">
+            <i [class]="social.icon" class="text-xl"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li *ngFor="let link of quickLinks">
+            <a [routerLink]="link.route" class="text-gray-300 hover:text-white transition-colors">
+              {{ link.title }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Services</h3>
+        <ul class="space-y-2">
+          <li *ngFor="let service of services">
+            <a [routerLink]="service.route" class="text-gray-300 hover:text-white transition-colors">
+              {{ service.title }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+        <div class="space-y-3">
+          <div class="flex items-center">
+            <i class="fas fa-envelope mr-3 text-gray-400"></i>
+            <a href="mailto:{{ contactInfo.email }}" class="text-gray-300 hover:text-white transition-colors">
+              {{ contactInfo.email }}
+            </a>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-phone mr-3 text-gray-400"></i>
+            <a href="tel:{{ contactInfo.phone }}" class="text-gray-300 hover:text-white transition-colors">
+              {{ contactInfo.phone }}
+            </a>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-map-marker-alt mr-3 text-gray-400 mt-1"></i>
+            <span class="text-gray-300">{{ contactInfo.address }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domains Section -->
+    <div class="border-t border-gray-800 mt-8 pt-8">
+      <div class="text-center mb-6">
+        <h3 class="text-lg font-semibold mb-4">Explore Our Domains</h3>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a *ngFor="let domain of domains" 
+             [routerLink]="domain.route" 
+             class="px-4 py-2 bg-gray-800 rounded-full text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">
+            {{ domain.title }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-gray-800 mt-8 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="text-gray-400 text-sm mb-4 md:mb-0">
+          © {{ currentYear }} IT Training Institute. All rights reserved.
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
