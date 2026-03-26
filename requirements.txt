@@ -1,0 +1,31 @@
+# IT Training Institute - Installation Requirements
+# This file lists all software needed to run the application
+
+# === REQUIRED SOFTWARE ===
+# 1. Node.js (v16 or higher) - JavaScript runtime
+# Download from: https://nodejs.org/
+# Recommended: Node.js 18.x LTS
+
+# 2. MongoDB (v5.0 or higher) - Database
+# Download from: https://www.mongodb.com/try/download/community
+# Or use MongoDB Atlas (cloud version): https://www.mongodb.com/atlas
+
+# 3. Git (optional) - For version control
+# Download from: https://git-scm.com/downloads
+
+# 4. Code Editor (recommended) - For editing files
+# Visual Studio Code: https://code.visualstudio.com/
+# Or any text editor of your choice
+
+# === BROWSER REQUIREMENTS ===
+# Any modern web browser:
+# - Google Chrome (recommended)
+# - Mozilla Firefox
+# - Microsoft Edge
+# - Safari
+
+# === SYSTEM REQUIREMENTS ===
+# - Operating System: Windows 10/11, macOS 10.15+, or Linux
+# - RAM: Minimum 4GB, Recommended 8GB
+# - Storage: Minimum 2GB free space
+# - Internet connection for downloading packages
